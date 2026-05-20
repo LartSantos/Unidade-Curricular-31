@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cliente</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-danger">
+        <div class="container">
+            <a class="navbar-brand" href="/">Resenhudos</a>
+            <div>
+                <a href="/" class="btn btn-outline-light btn-sm">Inicio</a>
+                <a href="/cardapio" class="btn btn-outline-light btn-sm">Cardapio</a>
+                <a href="/pedidos" class="btn btn-outline-light btn-sm">Pedidos</a>
+                <a href="/contato" class="btn btn-outline-light btn-sm">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <h2>Informacoes do Cliente</h2>
+
+        <p>Cliente: <strong>{{ nome }}</strong></p>
+        <p>Cidade: <strong>{{ cidade }}</strong></p>
+
+        <!-- verificando se a cidade tem entrega -->
+        {% if cidade == "Natal" %}
+            <div class="alert alert-success">
+                 Entrega para {{ cidade }}!
+            </div>
+        {% else %}
+            <div class="alert alert-danger">
+                Não entregamos para {{ cidade }}.
+            </div>
+        {% endif %}
+
+        <a href="/" class="btn btn-danger">Voltar</a>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
