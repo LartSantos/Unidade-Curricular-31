@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}TechFuture{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="menu">
+    <a href="/">Inicio</a>
+    <a href="/cursos">Cursos</a>
+    <a href="/professores">Professores</a>
+    <a href="/contato">Contato</a>
+</div>
+
+<div class="conteudo">
+    {% block conteudo %}{% endblock %}
+</div>
+
+<div class="rodape">
+    <p>TechFuture 2025 - todos os direitos reservados</p>
+</div>
+
+</body>
+</html>
