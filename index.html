@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Alunos</title>
+</head>
+<body>
+
+    <h1>Cadastro de Alunos</h1>
+
+    {% if erros %}
+        <h3>Erros encontrados:</h3>
+        <ul>
+            {% for erro in erros %}
+                <li>{{ erro }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if dados %}
+        <h2>Cadastro realizado com sucesso!</h2>
+        <p>Nome: {{ dados.nome }}</p>
+        <p>E-mail: {{ dados.email }}</p>
+        <p>Telefone: {{ dados.telefone }}</p>
+        <p>CPF: {{ dados.cpf }}</p>
+        <p>Cidade: {{ dados.cidade }}</p>
+        <p>Estado: {{ dados.estado }}</p>
+        <p>Curso: {{ dados.curso }}</p>
+        <p>Idade: {{ dados.idade }}</p>
+    {% endif %}
+
+    {% if not dados %}
+    <form method="POST" action="/">
+
+        <label>Nome Completo:</label><br>
+        <input type="text" name="nome"><br><br>
+
+        <label>E-mail:</label><br>
+        <input type="text" name="email"><br><br>
+
+        <label>Telefone:</label><br>
+        <input type="text" name="telefone"><br><br>
+
+        <label>CPF:</label><br>
+        <input type="text" name="cpf"><br><br>
+
+        <label>Cidade:</label><br>
+        <input type="text" name="cidade"><br><br>
+
+        <label>Estado:</label><br>
+        <input type="text" name="estado"><br><br>
+
+        <label>Curso:</label><br>
+        <input type="text" name="curso"><br><br>
+
+        <label>Idade:</label><br>
+        <input type="text" name="idade"><br><br>
+
+        <label>Senha:</label><br>
+        <input type="password" name="senha"><br><br>
+
+        <input type="submit" value="Cadastrar">
+
+    </form>
+    {% endif %}
+
+</body>
+</html>
