@@ -1,0 +1,245 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.claro {
+    background-color: #f0f2f5;
+    color: #1a1a2e;
+}
+
+body.escuro {
+    background-color: #1a1a2e;
+    color: #e8eaf0;
+}
+
+.caixa-principal {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topo h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+body.claro .topo h1 {
+    color: #1a1a2e;
+}
+
+body.escuro .topo h1 {
+    color: #e8eaf0;
+}
+
+.botao-tema {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.claro .botao-tema {
+    background-color: #1a1a2e;
+    color: #f0f2f5;
+}
+
+body.claro .botao-tema:hover {
+    background-color: #2d2d4e;
+}
+
+body.escuro .botao-tema {
+    background-color: #e8eaf0;
+    color: #1a1a2e;
+}
+
+body.escuro .botao-tema:hover {
+    background-color: #ffffff;
+}
+
+.saudacao {
+    padding: 28px 32px;
+    border-radius: 16px;
+    transition: background-color 0.4s ease;
+}
+
+body.claro .saudacao {
+    background-color: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+body.escuro .saudacao {
+    background-color: #252540;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.saudacao h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.saudacao p {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    line-height: 1.5;
+}
+
+.email-salvo {
+    margin-top: 6px;
+    font-size: 0.85rem !important;
+}
+
+.link-sair {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.82rem;
+    text-decoration: underline;
+    opacity: 0.55;
+    transition: opacity 0.2s;
+}
+
+body.claro .link-sair {
+    color: #1a1a2e;
+}
+
+body.escuro .link-sair {
+    color: #e8eaf0;
+}
+
+.link-sair:hover {
+    opacity: 1;
+}
+
+.formulario {
+    padding: 28px 32px;
+    border-radius: 16px;
+    transition: background-color 0.4s ease;
+}
+
+body.claro .formulario {
+    background-color: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+body.escuro .formulario {
+    background-color: #252540;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.formulario h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.campo input {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.4s ease, color 0.4s ease;
+    font-family: inherit;
+}
+
+body.claro .campo input {
+    background-color: #f0f2f5;
+    color: #1a1a2e;
+}
+
+body.claro .campo input:focus {
+    border-color: #1a1a2e;
+    background-color: #ffffff;
+}
+
+body.escuro .campo input {
+    background-color: #1a1a2e;
+    color: #e8eaf0;
+}
+
+body.escuro .campo input:focus {
+    border-color: #7c83d6;
+    background-color: #12122a;
+}
+
+.campo input::placeholder {
+    opacity: 0.4;
+}
+
+.botao-salvar {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    font-family: inherit;
+}
+
+body.claro .botao-salvar {
+    background-color: #1a1a2e;
+    color: #f0f2f5;
+}
+
+body.claro .botao-salvar:hover {
+    background-color: #2d2d4e;
+}
+
+body.escuro .botao-salvar {
+    background-color: #7c83d6;
+    color: #ffffff;
+}
+
+body.escuro .botao-salvar:hover {
+    background-color: #9099e0;
+}
+
+.botao-salvar:active {
+    transform: scale(0.98);
+}
+
+.rodape {
+    text-align: center;
+    font-size: 0.78rem;
+    opacity: 0.4;
+    padding-bottom: 10px;
+}
