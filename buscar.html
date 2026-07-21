@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Livro</title>
+</head>
+<body>
+
+    <h1>Buscar Livro por Título</h1>
+
+    <nav>
+        <a href="/">Cadastrar</a> |
+        <a href="/livros">Listar Livros</a> |
+        <a href="/buscar">Buscar Livro</a>
+    </nav>
+
+    <hr>
+
+    <form method="POST" action="/buscar">
+        <label>Título do livro:</label><br>
+        <input type="text" name="titulo"><br><br>
+
+        <button type="submit">Buscar</button>
+    </form>
+
+    <hr>
+
+    {% if resultado %}
+        <h2>Livro encontrado!</h2>
+        <p><strong>Título:</strong> {{ resultado.titulo }}</p>
+        <p><strong>Autor:</strong> {{ resultado.autor }}</p>
+        <p><strong>Ano:</strong> {{ resultado.ano }}</p>
+        <p><strong>Categoria:</strong> {{ resultado.categoria }}</p>
+        <p><strong>Quantidade disponível:</strong> {{ resultado.quantidade }}</p>
+    {% elif encontrado == False %}
+        <p>Livro não encontrado.</p>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Livro</title>
+</head>
+<body>
+
+    <h1>Editar Livro</h1>
+
+    <nav>
+        <a href="/">Cadastrar</a> |
+        <a href="/livros">Listar Livros</a> |
+        <a href="/buscar">Buscar Livro</a>
+    </nav>
+
+    <hr>
+
+    {% if erro %}
+        <p style="color: red;">{{ erro }}</p>
+    {% endif %}
+
+    <form method="POST" action="/editar/{{ indice }}">
+        <label>Título:</label><br>
+        <input type="text" name="titulo" value="{{ livro.titulo }}"><br><br>
+
+        <label>Autor:</label><br>
+        <input type="text" name="autor" value="{{ livro.autor }}"><br><br>
+
+        <label>Ano de publicação:</label><br>
+        <input type="text" name="ano" value="{{ livro.ano }}"><br><br>
+
+        <label>Categoria:</label><br>
+        <input type="text" name="categoria" value="{{ livro.categoria }}"><br><br>
+
+        <label>Quantidade de exemplares:</label><br>
+        <input type="text" name="quantidade" value="{{ livro.quantidade }}"><br><br>
+
+        <button type="submit">Salvar Alterações</button>
+    </form>
+
+</body>
+</html>

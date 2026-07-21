@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Livros</title>
+</head>
+<body>
+
+    <h1>Livros Cadastrados</h1>
+
+    <nav>
+        <a href="/">Cadastrar</a> |
+        <a href="/livros">Listar Livros</a> |
+        <a href="/buscar">Buscar Livro</a>
+    </nav>
+
+    <hr>
+
+    {% if livros|length == 0 %}
+        <p>Nenhum livro cadastrado.</p>
+    {% else %}
+        {% for livro in livros %}
+            <div style="border: 1px solid black; padding: 10px; margin-bottom: 10px;">
+                <p><strong>Título:</strong> {{ livro.titulo }}</p>
+                <p><strong>Autor:</strong> {{ livro.autor }}</p>
+                <p><strong>Ano:</strong> {{ livro.ano }}</p>
+                <p><strong>Categoria:</strong> {{ livro.categoria }}</p>
+                <p><strong>Quantidade disponível:</strong> {{ livro.quantidade }}</p>
+
+                <a href="/editar/{{ loop.index0 }}">Editar</a> |
+                <a href="/excluir/{{ loop.index0 }}" onclick="return confirm('Tem certeza que deseja excluir este livro?')">Excluir</a>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</body>
+</html>
